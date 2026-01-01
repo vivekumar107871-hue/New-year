@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mystery Surprise 🎁</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: radial-gradient(circle, #000428, #004e92);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Segoe UI', sans-serif;
+    color: white;
+    overflow: hidden;
+}
+
+.box {
+    text-align: center;
+    padding: 30px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 0 25px rgba(255,255,255,0.3);
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: gold;
+    cursor: pointer;
+}
+
+#surprise {
+    display: none;
+    margin-top: 20px;
+    font-size: 20px;
+    animation: fadeIn 2s ease-in-out;
+}
+
+.sparkle {
+    position: absolute;
+    font-size: 20px;
+    animation: float 4s infinite;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes float {
+    0% {transform: translateY(0); opacity: 1;}
+    100% {transform: translateY(-120px); opacity: 0;}
+}
+</style>
+</head>
+
+<body>
+<div class="box">
+    <h2>🎁 A Mystery Awaits…</h2>
+    <p>Tap carefully 👀✨</p>
+    <button onclick="showSurprise()">Open Gift 🎉</button>
+
+    <div id="surprise">
+        🌸 You are the gift  
+        <br>🌟 You are special  
+        <br>💖 This surprise is just for you  
+        <br><br>
+        😊💫🌈💝  
+        <br><br>
+        — From Vivek
+    </div>
+</div>
+
+<script>
+function showSurprise() {
+    document.getElementById("surprise").style.display = "block";
+
+    for (let i = 0; i < 25; i++) {
+        let s = document.createElement("div");
+        s.className = "sparkle";
+        s.innerHTML = "✨";
+        s.style.left = Math.random() * window.innerWidth + "px";
+        s.style.top = "80%";
+        document.body.appendChild(s);
+
+        setTimeout(() => s.remove(), 4000);
+    }
+}
+</script>
+</body>
+</html>
